@@ -1,0 +1,5 @@
+syntax = "proto3";
+package biz;
+service Biz { rpc Hello (Empty) returns (Reply); }
+message Empty {}
+message Reply { string text = 1; }

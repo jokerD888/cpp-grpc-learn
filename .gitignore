@@ -1,0 +1,16 @@
+build/
+*.pb.cc
+*.pb.h
+*.grpc.pb.cc
+*.grpc.pb.h
+.cache/
+.vscode/
+.idea/
+compile_commands.json
+
+# 11-tls-mtls 自签证书产物（不要提交私钥）
+lessons/11-tls-mtls/*.pem
+lessons/11-tls-mtls/*.crt
+lessons/11-tls-mtls/*.key
+lessons/11-tls-mtls/*.csr
+lessons/11-tls-mtls/*.srl

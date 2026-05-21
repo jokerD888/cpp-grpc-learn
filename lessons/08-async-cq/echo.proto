@@ -1,0 +1,7 @@
+syntax = "proto3";
+package echox;
+service Echo {
+    rpc Say (Req) returns (Rep);
+}
+message Req { string text = 1; }
+message Rep { string text = 1; }

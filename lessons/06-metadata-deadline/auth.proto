@@ -1,0 +1,8 @@
+syntax = "proto3";
+package auth;
+
+service Profile {
+    rpc Whoami (Empty) returns (User);
+}
+message Empty {}
+message User { string id = 1; string role = 2; }

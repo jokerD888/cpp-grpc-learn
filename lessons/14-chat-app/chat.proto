@@ -1,0 +1,13 @@
+syntax = "proto3";
+package chat;
+
+service ChatRoom {
+    // bidi：客户端发 ChatMsg，服务端广播给所有连接（含自己）
+    rpc Stream (stream ChatMsg) returns (stream ChatMsg);
+}
+
+message ChatMsg {
+    string user = 1;
+    string body = 2;
+    int64 ts_ms = 3;  // server 端打时间戳
+}

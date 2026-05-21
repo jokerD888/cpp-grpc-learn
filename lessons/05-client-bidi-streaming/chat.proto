@@ -1,0 +1,18 @@
+syntax = "proto3";
+package chatdemo;
+
+service Chat {
+    // client streaming：客户端推 N 条，服务端一次性回总结
+    rpc UploadLogs (stream LogLine) returns (UploadSummary);
+
+    // bidi streaming：双方独立推/收，常用于聊天/双工 RPC
+    rpc Echo (stream Message) returns (stream Message);
+}
+
+message LogLine { string text = 1; }
+message UploadSummary {
+    int32 lines = 1;
+    int32 bytes = 2;
+}
+
+message Message { string from = 1; string body = 2; }

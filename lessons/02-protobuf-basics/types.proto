@@ -1,0 +1,53 @@
+// === Lesson 02：Protobuf 基础类型大全 ===
+// 这个 .proto 不写 service，只演示 message 的所有能力。
+
+syntax = "proto3";
+package basics;
+
+// 1. 标量类型：int32/int64/uint32/sint32/float/double/bool/string/bytes
+//    sint32 用 zigzag 编码，对负数省字节；int32 对负数会浪费到 10 字节
+message Scalars {
+    int32  i32 = 1;
+    int64  i64 = 2;
+    sint32 si32 = 3;   // 频繁出现负值时优先用 sint
+    float  f = 4;
+    double d = 5;
+    bool   b = 6;
+    string s = 7;
+    bytes  raw = 8;    // bytes ≠ string：bytes 不做 UTF-8 校验，可装任意二进制
+}
+
+// 2. enum：必须有一个 = 0 的成员（proto3 默认值要求）
+enum Color {
+    COLOR_UNSPECIFIED = 0;  // 0 值约定叫 _UNSPECIFIED 是官方风格
+    COLOR_RED = 1;
+    COLOR_GREEN = 2;
+    COLOR_BLUE = 3;
+}
+
+// 3. 嵌套 message + repeated（≈ vector）+ map
+message Order {
+    message Item {                          // 嵌套类型，C++ 里变成 Order::Item
+        string sku = 1;
+        int32 qty = 2;
+    }
+    string id = 1;
+    repeated Item items = 2;                // repeated → C++ 是 RepeatedPtrField，行为像 vector
+    map<string, string> labels = 3;         // map<K,V> 仅允许标量 key；底层其实是 repeated KeyValue
+    Color tag = 4;
+}
+
+// 4. oneof：互斥字段组，只能存其中一个
+//    经典用途：result 要么是 Success 要么是 Failure
+message OperationResult {
+    oneof result {
+        string success = 1;
+        string error_msg = 2;
+    }
+}
+
+// 5. optional（proto3.15+ 重新引入）：能区分"没设"和"设成了零值"
+message Profile {
+    optional string nickname = 1;   // 没 set 时 has_nickname() == false
+    int32 age = 2;                  // 没 set 时直接读到 0，不能区分
+}

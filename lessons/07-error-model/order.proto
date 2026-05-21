@@ -1,0 +1,22 @@
+syntax = "proto3";
+package orderx;
+
+service OrderSvc {
+    rpc Create (CreateRequest) returns (CreateReply);
+}
+
+message CreateRequest {
+    string sku = 1;
+    int32 qty = 2;
+}
+message CreateReply { string order_id = 1; }
+
+// 业务错误细节：哪个字段错了。我们会把 BadRequest 序列化成 bytes，
+// 通过 Status::error_details() 传回去（grpc 把它放进 grpc-status-details-bin trailer）。
+message FieldViolation {
+    string field = 1;
+    string description = 2;
+}
+message BadRequest {
+    repeated FieldViolation violations = 1;
+}

@@ -1,0 +1,9 @@
+syntax = "proto3";
+package cbk;
+
+service Echo {
+    rpc Say (Req) returns (Rep);
+    rpc Chat (stream Req) returns (stream Rep);  // 用 bidi 演示 Reactor 价值
+}
+message Req { string text = 1; }
+message Rep { string text = 1; }

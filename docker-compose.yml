@@ -1,0 +1,26 @@
+# 一键起开发容器：docker compose run --rm dev
+# 把仓库挂进去，build/ 目录在容器内，避免污染宿主
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cpp-grpc-learn:latest
+    container_name: cpp-grpc-learn-dev
+    working_dir: /workspace
+    volumes:
+      # 仓库源码
+      - .:/workspace
+      # build 缓存独立卷，跨次启动复用，但不污染宿主
+      - grpc-build-cache:/workspace/build
+    # bidi/stream 课要互相打开端口
+    ports:
+      - "50051:50051"
+      - "50052:50052"
+    # 让 stdin 保持打开，方便 docker compose run 进交互式 shell
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+volumes:
+  grpc-build-cache:

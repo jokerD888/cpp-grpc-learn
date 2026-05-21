@@ -1,0 +1,17 @@
+syntax = "proto3";
+package feed;
+
+// 服务端推流：客户端一次请求，服务端推 N 条
+service Feed {
+    rpc Subscribe (SubscribeRequest) returns (stream Event);  // stream 在返回端
+}
+
+message SubscribeRequest {
+    string topic = 1;
+    int32 max_events = 2;  // 0 = 不限
+}
+
+message Event {
+    int64 ts_millis = 1;
+    string payload  = 2;
+}

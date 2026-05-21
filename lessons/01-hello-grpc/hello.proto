@@ -1,0 +1,22 @@
+// 用 proto3：proto2 的 required/optional 已被废弃，proto3 默认全字段都是 optional 但可读零值。
+syntax = "proto3";
+
+// package = 命名空间。生成 C++ 代码后会变成 namespace hello { ... }
+package hello;
+
+// service = 一组 RPC 方法的集合，protoc-gen-grpc 会据此生成 Stub（客户端）和 Service（服务端基类）
+service Greeter {
+    // rpc 方法签名：rpc <方法名> (<请求 message>) returns (<响应 message>);
+    // 不带 stream → unary（单次请求/单次响应），是最简单的一种 RPC
+    rpc SayHello (HelloRequest) returns (HelloReply);
+}
+
+// message = 一个数据结构。字段后面的数字是 wire format 的 "tag"，
+// 一旦发布就不能改、不能复用，否则旧客户端反序列化会错乱。
+message HelloRequest {
+    string name = 1;  // tag=1，最省字节（1-15 占一个字节，16+ 占两个）
+}
+
+message HelloReply {
+    string message = 1;
+}

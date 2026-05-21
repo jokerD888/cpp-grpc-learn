@@ -1,0 +1,4 @@
+syntax = "proto3";
+package lb;
+service Svc { rpc Ping (Empty) returns (Empty); }
+message Empty {}

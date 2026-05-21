@@ -1,0 +1,17 @@
+syntax = "proto3";
+package calc;
+
+// 一个会出错的 unary RPC：除零返回 INVALID_ARGUMENT，便于演示 Status 错误码
+service Calculator {
+    rpc Divide (DivideRequest) returns (DivideReply);
+}
+
+message DivideRequest {
+    int64 dividend = 1;
+    int64 divisor  = 2;
+}
+
+message DivideReply {
+    int64 quotient  = 1;
+    int64 remainder = 2;
+}
